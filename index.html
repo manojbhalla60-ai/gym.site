@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Gym Website</title>
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for easy theme changes */
+        :root {
+    --bg-color: #2b2b2b;        /* Dark Grey background */
+    --text-color: #d6ffd6;      /* Light green text */
+    --accent-color: #6bff6b;    /* Light green accent */
+    --card-bg: #3a3a3a;         /* Grey cards */
+    --hover-bg: #4a4a4a;
+}
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+             font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        /* Header/Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--bg-color);
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hamburger Menu for Mobile */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 100%;
+                background-color: var(--bg-color);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in;
+            }
+
+            .nav-links.active {
+                transform: translateX(0);
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 5rem 2rem 2rem; /* Top padding for fixed header */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1920x1080/000000/ffffff?text=Gym+Hero+Image') no-repeat center center/cover;
+            min-height: 100vh;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: #cc0000;
+        }
+
+        /* About Section */
+        #about {
+            max-width: 800px;
+        }
+
+        #about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--white-color);
+        }
+
+        /* Services Section */
+        #services {
+            max-width: 1200px;
+        }
+
+        #services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--white-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--white-color);
+        }
+
+        /* Modal for Service Details */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: left;
+        }
+
+        .close {
+            color: var(--text-color);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--white-color);
+        }
+
+        /* Gallery Section */
+        #gallery {
+            max-width: 1200px;
+        }
+
+        #gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--white-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Contact Section */
+        #contact {
+            max-width: 600px;
+        }
+
+        #contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--white-color);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, textarea {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2rem;
+            }
+
+            #hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 4rem 1rem 1rem;
+            }
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    font-size: 28px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    z-index: 9999;
+}
+.gallery-btn{
+  margin-top:20px;
+  padding:12px 25px;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+}
+
+.gallery-modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.8);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:10px;
+  padding:20px;
+}
+
+.modal-gallery img{
+  width:100%;
+  border-radius:8px;
+}
+
+.close-btn{
+  color:#fff;
+  font-size:30px;
+  position:absolute;
+  top:20px;
+  right:30px;
+  cursor:pointer;
+}
+
+.hero-title{
+  text-align: center;
+  line-height: 1.2;
+}
+
+.gym-name{
+  display: block;
+  margin-top: 12px;
+  text-align: center;   /* yeh line main hai */
+  font-size: 1.15em;
+  color: #7CFF7C;
+}
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header>
+        <nav>
+            <div class="logo">THE ARYAN'S GYM</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <h1>
+  Welcome to <br>
+  <span class="gym-name">The Aryan's Gym 🔥</span>
+</h1>
+        <p>Transform your body, elevate your mind. Join us today!</p>
+        <div class="hero-buttons">
+    <a href="https://wa.me/919999999999" class="cta-button" target="_blank">
+        Join on WhatsApp
+    </a>
+
+    <a href="tel:919999999999" class="cta-button call-btn">
+        Call Now
+    </a>
+</div>
+    </section>
+    
+<div style="margin-top:20px; width:100%;">
+<iframe 
+  src="https://www.google.com/maps?q=X892+J64+Diwan+Garden,+Meham,+Mahamrural,+Haryana+124112&output=embed"
+  width="100%" 
+  height="250" 
+  style="border-radius:10px; border:0;"
+  loading="lazy">
+</iframe>
+</div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>At Elite Gym, we believe in pushing boundaries and achieving greatness. Our state-of-the-art facilities, expert trainers, and disciplined approach help you transform your body and mind. Whether you're a beginner or a pro, we're here to guide you every step of the way towards a healthier, stronger you.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="openModal('personal-training')">
+                <h3>Personal Training</h3>
+                <p>One-on-one sessions tailored to your goals.</p>
+            </div>
+            <div class="service-card" onclick="openModal('weight-training')">
+                <h3>Weight Training</h3>
+                <p>Build strength with our comprehensive weight programs.</p>
+            </div>
+            <div class="service-card" onclick="openModal('fat-loss')">
+                <h3>Fat Loss Program</h3>
+                <p>Effective plans to shed fat and get in shape.</p>
+            </div>
+            <div class="service-card" onclick="openModal('diet-guidance')">
+                <h3>Diet Guidance</h3>
+                <p>Nutritional advice to fuel your fitness journey.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Service Details -->
+    <div id="service-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+    
+    <!-- Trainers Section -->
+<section id="trainers">
+    <h2>Our Trainers</h2>
+    <p>We have both <strong>Male</strong> and <strong>Female</strong> certified trainers available for personalized training.</p>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <h3> Male Trainers</h3>
+            <p>Experienced male trainers for strength, bodybuilding and fat loss.</p>
+        </div>
+
+        <div class="service-card">
+            <h3> Female Trainers</h3>
+            <p>Professional female trainers available for comfort, safety and personal guidance.</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Gallery Section -->
+<section id="gallery">
+    <h2>Gallery</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="images/photo1.jpg" alt="Gym Photo 1">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/photo2.jpg" alt="Gym Photo 2">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/photo3.jpg" alt="Gym Photo 3">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/photo4.jpg" alt="Gym Photo 4">
+        </div>
+        
+        <div class="gallery-item">
+            <img src="images/photo5.jpg" alt="Gym Photo 2">
+        </div>
+        
+        <button class="gallery-btn" onclick="openGallery()">View Gallery</button>
+        
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+  <h2>Contact Us</h2>
+
+  <p style="text-align:center; margin-bottom:15px;">
+    Get in touch with us for membership & training details
+  </p>
+
+  <div style="display:flex; flex-direction:column; gap:15px; align-items:center;">
+
+    <!-- Call Button -->
+    <a href="tel:+918708988459" 
+       style="background:#e50914; color:#fff; padding:15px 25px; border-radius:8px; text-decoration:none; font-size:18px;">
+      📞 Call Now
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank"
+       style="background:#25D366; color:#fff; padding:15px 25px; border-radius:8px; text-decoration:none; font-size:18px;">
+      💬 WhatsApp Us
+    </a>
+
+    <!-- Email Button -->
+<a href="mailto:gym@email.com"
+       style="background:#1f1f1f; color:#fff; padding:15px 25px; border-radius:8px; text-decoration:white; font-size:18px; width:80%; text-align:center;">
+      ✉️ Email Us
+    </a>
+
+  </div>
+</section>
+
+</script>
+ 
+<a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-float" target="_blank">
+  
+</a>
+
+</div>
+</body>
+
+</html>
